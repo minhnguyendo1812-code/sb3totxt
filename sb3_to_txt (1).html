@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SB3 → TXT</title>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>body{font-family:system-ui,sans-serif;max-width:1000px;margin:1rem auto;padding:0 1rem;background:#f8f9fa}textarea{width:100%;height:60vh;font:12px/1.5 monospace;border:1px solid #ccc;border-radius:8px;padding:10px;white-space:pre}button{padding:8px 18px;font-size:14px;border:0;border-radius:6px;background:#0d6efd;color:#fff;font-weight:600;cursor:pointer}.r{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}#err{color:#dc3545}</style></head><body>
+<h1>Chuyển file .sb3 thành văn bản</h1>
+<p>Chọn hoặc kéo thả file .sb3 vào trang. Kịch bản của mọi sprite sẽ hiện thành văn bản để bạn sao chép hoặc tải về.</p>
+<div class="r"><input type="file" id="f" accept=".sb3,.json"><label><input type="checkbox" id="ls"> Kèm nội dung list</label><button id="cp">Copy</button><button id="dl">⬇ Tải .txt</button></div>
+<div id="err"></div><textarea id="o" readonly spellcheck="false" placeholder="Kết quả hiện ở đây..."></textarea>
+<script>
+const TT={};`motion_movesteps|move {STEPS} steps
+motion_turnright|turn right {DEGREES} degrees
+motion_turnleft|turn left {DEGREES} degrees
+motion_goto|go to {TO}
+motion_gotoxy|go to x:{X} y:{Y}
+motion_glideto|glide {SECS} secs to {TO}
+motion_glidesecstoxy|glide {SECS} secs to x:{X} y:{Y}
+motion_pointindirection|point in direction {DIRECTION}
+motion_pointtowards|point towards {TOWARDS}
+motion_changexby|change x by {DX}
+motion_setx|set x to {X}
+motion_changeyby|change y by {DY}
+motion_sety|set y to {Y}
+motion_ifonedgebounce|if on edge, bounce
+motion_setrotationstyle|set rotation style {STYLE}
+motion_xposition|(x position)
+motion_yposition|(y position)
+motion_direction|(direction)
+looks_say|say {MESSAGE}
+looks_sayforsecs|say {MESSAGE} for {SECS} seconds
+looks_think|think {MESSAGE}
+looks_thinkforsecs|think {MESSAGE} for {SECS} seconds
+looks_show|show
+looks_hide|hide
+looks_switchcostumeto|switch costume to {COSTUME}
+looks_nextcostume|next costume
+looks_switchbackdropto|switch backdrop to {BACKDROP}
+looks_nextbackdrop|next backdrop
+looks_changesizeby|change size by {CHANGE}
+looks_setsizeto|set size to {SIZE} %
+looks_changeeffectby|change {EFFECT} effect by {CHANGE}
+looks_seteffectto|set {EFFECT} effect to {VALUE}
+looks_cleargraphiceffects|clear graphic effects
+looks_gotofrontback|go to {FRONT_BACK} layer
+looks_goforwardbackwardlayers|go {FORWARD_BACKWARD} {NUM} layers
+looks_costumenumbername|(costume {NUMBER_NAME})
+looks_backdropnumbername|(backdrop {NUMBER_NAME})
+looks_size|(size)
+sound_play|start sound {SOUND_MENU}
+sound_playuntildone|play sound {SOUND_MENU} until done
+sound_stopallsounds|stop all sounds
+sound_changevolumeby|change volume by {VOLUME}
+sound_setvolumeto|set volume to {VOLUME} %
+sound_volume|(volume)
+event_whenflagclicked|when flag clicked
+event_whenkeypressed|when {KEY_OPTION} key pressed
+event_whenthisspriteclicked|when this sprite clicked
+event_whenbackdropswitchesto|when backdrop switches to {BACKDROP}
+event_whenbroadcastreceived|when I receive {BROADCAST_OPTION}
+event_broadcast|broadcast {BROADCAST_INPUT}
+event_broadcastandwait|broadcast {BROADCAST_INPUT} and wait
+control_wait|wait {DURATION} seconds
+control_repeat|repeat {TIMES}
+control_forever|forever
+control_if|if {CONDITION} then
+control_if_else|if {CONDITION} then
+control_wait_until|wait until {CONDITION}
+control_repeat_until|repeat until {CONDITION}
+control_stop|stop {STOP_OPTION}
+control_start_as_clone|when I start as a clone
+control_create_clone_of|create clone of {CLONE_OPTION}
+control_delete_this_clone|delete this clone
+sensing_askandwait|ask {QUESTION} and wait
+sensing_answer|answer
+sensing_touchingobject|<touching {TOUCHINGOBJECTMENU}?>
+sensing_mousedown|<mouse down?>
+sensing_mousex|(mouse x)
+sensing_mousey|(mouse y)
+sensing_keypressed|<key {KEY_OPTION} pressed?>
+sensing_timer|(timer)
+sensing_resettimer|reset timer
+sensing_current|(current {CURRENTMENU})
+sensing_distanceto|(distance to {DISTANCETOMENU})
+sensing_of|({PROPERTY} of {OBJECT})
+operator_add|({NUM1} + {NUM2})
+operator_subtract|({NUM1} - {NUM2})
+operator_multiply|({NUM1} * {NUM2})
+operator_divide|({NUM1} / {NUM2})
+operator_mod|({NUM1} mod {NUM2})
+operator_random|(random {FROM} to {TO})
+operator_lt|<{OPERAND1} < {OPERAND2}>
+operator_gt|<{OPERAND1} > {OPERAND2}>
+operator_equals|<{OPERAND1} = {OPERAND2}>
+operator_and|<{OPERAND1} and {OPERAND2}>
+operator_or|<{OPERAND1} or {OPERAND2}>
+operator_not|<not {OPERAND}>
+operator_join|join({STRING1}, {STRING2})
+operator_letter_of|(letter {LETTER} of {STRING})
+operator_length|(length of {STRING})
+operator_contains|<{STRING1} contains {STRING2}?>
+operator_round|(round {NUM})
+operator_mathop|({OPERATOR} of {NUM})
+data_variable|({VARIABLE})
+data_setvariableto|set ({VARIABLE}) to {VALUE}
+data_changevariableby|change ({VARIABLE}) by {VALUE}
+data_showvariable|show variable ({VARIABLE})
+data_hidevariable|hide variable ({VARIABLE})
+data_listcontents|[{LIST}]
+data_addtolist|add {ITEM} to [{LIST}]
+data_deleteoflist|delete {INDEX} of [{LIST}]
+data_deletealloflist|delete all of [{LIST}]
+data_insertatlist|insert {ITEM} at {INDEX} of [{LIST}]
+data_replaceitemoflist|replace item {INDEX} of [{LIST}] with {ITEM}
+data_itemoflist|(item {INDEX} of [{LIST}])
+data_itemnumoflist|(item # of {ITEM} in [{LIST}])
+data_lengthoflist|(length of [{LIST}])
+data_listcontainsitem|<[{LIST}] contains {ITEM}?>
+data_showlist|show list [{LIST}]
+data_hidelist|hide list [{LIST}]
+pen_penDown|pen down
+pen_penUp|pen up
+pen_clear|erase all
+pen_stamp|stamp
+pen_setPenColorToColor|set pen color to {COLOR}
+pen_setPenSizeTo|set pen size to {SIZE}
+pen_changePenSizeBy|change pen size by {SIZE}
+text2speech_speakAndWait|speak {WORDS}
+text2speech_setVoice|set voice to {VOICE}
+text2speech_setLanguage|set language to {LANGUAGE}
+music_playNoteForBeats|play note {NOTE} for {BEATS} beats
+music_playDrumForBeats|play drum {DRUM} for {BEATS} beats
+music_setInstrument|set instrument to {INSTRUMENT}
+music_setTempo|set tempo to {TEMPO}`.split('\n').forEach(l=>{const i=l.indexOf('|');TT[l.slice(0,i)]=l.slice(i+1)});
+function V(B,inp){if(!inp)return'_';const a=inp[1];
+ if(Array.isArray(a)){const t=a[0];if(t==12)return'('+a[1]+')';if(t==13)return'['+a[1]+']';if(t==11)return a[1];if(t==10||t==9)return JSON.stringify(a[1]);return a[1]===''?'_':a[1]}
+ if(typeof a=='string'&&B[a])return R(B,a);
+ const s=inp[2];if(Array.isArray(s))return V(B,[0,s]);if(typeof s=='string'&&B[s])return R(B,s);return'_'}
+function R(B,id){const b=B[id];if(Array.isArray(b))return'('+b[1]+')';
+ if(b.shadow){const f=Object.values(b.fields)[0],v=f?f[0]:'_';return/^(math_|note)/.test(b.opcode)?v:JSON.stringify(v)}
+ return L(B,b)}
+function L(B,b){const o=b.opcode,m=b.mutation;
+ if(o=='procedures_definition'){const pb=B[b.inputs.custom_block[1]],mu=pb.mutation,n=JSON.parse(mu.argumentnames||'[]');let i=0;return'define '+mu.proccode.replace(/%[sbn]/g,()=>'<'+n[i++]+'>')}
+ if(o=='procedures_call'){const ids=JSON.parse(m.argumentids||'[]');let i=0;return'CALL '+m.proccode.replace(/%[sbn]/g,()=>V(B,b.inputs[ids[i++]]))}
+ if(o.startsWith('argument_reporter'))return'('+b.fields.VALUE[0]+')';
+ const t=TT[o];if(!t)return'??'+o+'('+[...Object.entries(b.fields).map(([k,v])=>k+'='+v[0]),...Object.keys(b.inputs).map(k=>k+'='+V(B,b.inputs[k]))].join(', ')+')';
+ return t.replace(/\{(\w+)\}/g,(_,k)=>b.fields[k]?b.fields[k][0]:b.inputs[k]?V(B,b.inputs[k]):'_')}
+function S(B,id,ind,out){while(id&&B[id]&&!Array.isArray(B[id])){const b=B[id];out.push(ind+L(B,b));
+ const s1=b.inputs.SUBSTACK&&b.inputs.SUBSTACK[1],s2=b.inputs.SUBSTACK2&&b.inputs.SUBSTACK2[1];
+ if(typeof s1=='string')S(B,s1,ind+'  ',out);
+ if(b.opcode=='control_if_else'){out.push(ind+'else');if(typeof s2=='string')S(B,s2,ind+'  ',out)}
+ id=b.next}}
+function decompile(p,o){const out=['# Scratch project (sb3 -> text)'];let n=0;
+ if(p.extensions&&p.extensions.length)out.push('extensions: '+p.extensions.join(', '));
+ for(const t of p.targets){out.push('','=== '+(t.isStage?'STAGE':'SPRITE: '+t.name)+' ===');
+  if(!t.isStage)out.push(`pos (${Math.round(t.x)}, ${Math.round(t.y)}) size ${Math.round(t.size)}% ${t.visible?'visible':'hidden'}`);
+  const vs=Object.values(t.variables).map(v=>v[0]);if(vs.length)out.push((t.isStage?'variables (global): ':'variables (local): ')+vs.join(', '));
+  for(const l of Object.values(t.lists)){out.push(`list [${l[0]}] (${l[1].length} items)`+(o.lists?':':''));if(o.lists)l[1].forEach((x,i)=>out.push('  '+(i+1)+'. '+x))}
+  out.push((t.isStage?'backdrops: ':'costumes: ')+t.costumes.map(c=>c.name).join(', '));
+  if(t.sounds.length)out.push('sounds: '+t.sounds.map(s=>s.name).join(', '));
+  const B=t.blocks,tops=Object.keys(B).filter(id=>!Array.isArray(B[id])&&B[id].topLevel&&!B[id].shadow).sort((a,b)=>((B[a].y||0)-(B[b].y||0))||((B[a].x||0)-(B[b].x||0)));
+  for(const id of tops){out.push('');S(B,id,'',out);n++}}
+ out.push('','# '+p.targets.length+' targets, '+n+' scripts');return out.join('\n')}
+if(typeof document!='undefined'){const $=s=>document.getElementById(s);let proj=null,nm='project';
+ const show=()=>{if(proj)$('o').value=decompile(proj,{lists:$('ls').checked})};
+ async function load(f){$('err').textContent='';try{nm=f.name.replace(/\.\w+$/,'');
+  proj=/\.json$/i.test(f.name)?JSON.parse(await f.text()):JSON.parse(await(await JSZip.loadAsync(f)).file('project.json').async('string'));show()}catch(e){$('err').textContent='Lỗi: '+e.message+' (cần file .sb3 của Scratch 3)'}}
+ $('f').onchange=e=>e.target.files[0]&&load(e.target.files[0]);$('ls').onchange=show;
+ document.body.ondragover=e=>e.preventDefault();document.body.ondrop=e=>{e.preventDefault();e.dataTransfer.files[0]&&load(e.dataTransfer.files[0])};
+ $('cp').onclick=()=>{$('o').select();navigator.clipboard?navigator.clipboard.writeText($('o').value):document.execCommand('copy')};
+ $('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('o').value],{type:'text/plain;charset=utf-8'}));a.download=nm+'.txt';a.click()}}
+
+</script></body></html>
